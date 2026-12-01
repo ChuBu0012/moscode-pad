@@ -45,10 +45,10 @@
 
   const SPEED_ORDER = ['slow', 'normal', 'fast', 'turbo'];
   const SPEED_NAMES = {
-    slow: 'ช้า',
-    normal: 'กลาง',
-    fast: 'เร็ว',
-    turbo: 'เร็วมาก',
+    slow: 'Slow',
+    normal: 'Normal',
+    fast: 'Fast',
+    turbo: 'Turbo',
   };
 
   // Map node letter -> SVG <g> element
@@ -278,7 +278,7 @@
       clearLitNodes();
     }
     if (playBtn) playBtn.classList.remove('is-playing');
-    if (playBtnLabel) playBtnLabel.textContent = 'เล่น';
+    if (playBtnLabel) playBtnLabel.textContent = 'Play';
     if (playLiveMorseEl) playLiveMorseEl.textContent = '';
     if (playProgressEl) {
       playProgressEl.querySelectorAll('.play-chip').forEach((chip) => {
@@ -315,7 +315,7 @@
     const token = ++playbackToken;
     isPlayingBack = true;
     playBtn.classList.add('is-playing');
-    if (playBtnLabel) playBtnLabel.textContent = 'หยุด';
+    if (playBtnLabel) playBtnLabel.textContent = 'Stop';
 
     for (let i = 0; i < timeline.length; i += 1) {
       if (token !== playbackToken) return;
@@ -391,7 +391,7 @@
     if (themeToggleBtn) {
       themeToggleBtn.setAttribute(
         'aria-label',
-        activeTheme === 'dark' ? 'สลับเป็น Light Theme' : 'สลับเป็น Dark Theme'
+        activeTheme === 'dark' ? 'Switch to Light theme' : 'Switch to Dark theme'
       );
     }
   }
@@ -578,10 +578,10 @@
     if (!decodedText) return;
     const onCopied = () => {
       if (!copyLabelEl) return;
-      copyLabelEl.textContent = 'คัดลอกแล้ว';
+      copyLabelEl.textContent = 'Copied';
       clearTimeout(copyFeedbackTimer);
       copyFeedbackTimer = setTimeout(() => {
-        copyLabelEl.textContent = 'คัดลอก';
+        copyLabelEl.textContent = 'Copy';
       }, 1200);
     };
 
@@ -751,7 +751,7 @@
       btn.classList.toggle('is-filled', idx !== -1 && idx <= activeIdx);
     });
     if (speedLabelEl) {
-      speedLabelEl.textContent = SPEED_NAMES[speedKey] || 'กลาง';
+      speedLabelEl.textContent = SPEED_NAMES[speedKey] || 'Normal';
     }
   }
 
@@ -773,7 +773,7 @@
   function applySoundUI() {
     audio.setMuted(isMuted);
     soundToggleBtn.setAttribute('aria-pressed', String(!isMuted));
-    soundToggleBtn.setAttribute('aria-label', isMuted ? 'ปิดเสียงอยู่ (กดเพื่อเปิด)' : 'เปิดเสียงอยู่ (กดเพื่อปิด)');
+    soundToggleBtn.setAttribute('aria-label', isMuted ? 'Sound off (click to unmute)' : 'Sound on (click to mute)');
   }
 
   soundToggleBtn.addEventListener('click', () => {

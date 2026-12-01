@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="th">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
@@ -14,34 +14,34 @@
         <span class="brand-name">morsepad</span>
       </div>
 
-      <nav class="mode-switch" role="tablist" aria-label="โหมดการใช้งาน">
-        <button type="button" class="mode-btn active" data-mode="free" role="tab" aria-selected="true">อิสระ</button>
-        <button type="button" class="mode-btn" data-mode="practice" role="tab" aria-selected="false">ฝึกเคาะ</button>
-        <button type="button" class="mode-btn" data-mode="play" role="tab" aria-selected="false">เล่นข้อความ</button>
+      <nav class="mode-switch" role="tablist" aria-label="Mode">
+        <button type="button" class="mode-btn active" data-mode="free" role="tab" aria-selected="true">Free</button>
+        <button type="button" class="mode-btn" data-mode="practice" role="tab" aria-selected="false">Practice</button>
+        <button type="button" class="mode-btn" data-mode="play" role="tab" aria-selected="false">Play</button>
       </nav>
 
       <div class="utilities">
-        <!-- Stepped Speed Bar Meter ("หลอด" 4 ระดับ) -->
-        <div class="speed-widget" role="group" aria-label="ระดับความเร็วในการเคาะ">
+        <!-- Stepped Speed Bar Meter (4 levels) -->
+        <div class="speed-widget" role="group" aria-label="Tap speed">
           <div class="speed-bars">
-            <button type="button" class="speed-btn" data-speed="slow" aria-label="ความเร็ว: ช้า (ปุ่ม 1)" title="ช้า (1)">
+            <button type="button" class="speed-btn" data-speed="slow" aria-label="Speed: Slow 8 WPM (1)" title="Slow · 8 WPM (1)">
               <span class="bar bar-1"></span>
             </button>
-            <button type="button" class="speed-btn active" data-speed="normal" aria-label="ความเร็ว: กลาง (ปุ่ม 2)" title="กลาง (2)">
+            <button type="button" class="speed-btn active" data-speed="normal" aria-label="Speed: Normal 12 WPM (2)" title="Normal · 12 WPM (2)">
               <span class="bar bar-2"></span>
             </button>
-            <button type="button" class="speed-btn" data-speed="fast" aria-label="ความเร็ว: เร็ว (ปุ่ม 3)" title="เร็ว (3)">
+            <button type="button" class="speed-btn" data-speed="fast" aria-label="Speed: Fast 16 WPM (3)" title="Fast · 16 WPM (3)">
               <span class="bar bar-3"></span>
             </button>
-            <button type="button" class="speed-btn" data-speed="turbo" aria-label="ความเร็ว: เร็วมาก (ปุ่ม 4)" title="เร็วมาก (4)">
+            <button type="button" class="speed-btn" data-speed="turbo" aria-label="Speed: Turbo 20 WPM (4)" title="Turbo · 20 WPM (4)">
               <span class="bar bar-4"></span>
             </button>
           </div>
-          <span id="speed-label" class="speed-label">กลาง</span>
+          <span id="speed-label" class="speed-label">Normal</span>
         </div>
 
         <!-- Sound Toggle Icon -->
-        <button type="button" id="sound-toggle" class="icon-btn sound-btn" aria-pressed="true" aria-label="เปิด/ปิดเสียง (M)" title="เปิด/ปิดเสียง (M)">
+        <button type="button" id="sound-toggle" class="icon-btn sound-btn" aria-pressed="true" aria-label="Toggle sound (M)" title="Toggle sound (M)">
           <svg class="icon-sound-on" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
             <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
@@ -55,7 +55,7 @@
         </button>
 
         <!-- Theme Toggle Icon -->
-        <button type="button" id="theme-toggle" class="icon-btn theme-btn" aria-label="สลับธีม Light/Dark" title="สลับธีม Light/Dark">
+        <button type="button" id="theme-toggle" class="icon-btn theme-btn" aria-label="Switch theme" title="Switch theme">
           <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4" />
             <path d="M12 2v2" />
@@ -85,31 +85,31 @@
           </div>
 
           <div class="decoded-stage">
-            <span id="decoded-text" class="decoded-text" data-empty="กด Spacebar หรือแตะ Pad"></span><span class="caret" aria-hidden="true"></span>
+            <span id="decoded-text" class="decoded-text" data-empty="Press Spacebar or tap Pad"></span><span class="caret" aria-hidden="true"></span>
           </div>
 
           <div class="stage-actions">
-            <button type="button" id="backspace-btn" class="text-btn" title="ลบตัวอักษรล่าสุด (Backspace)">
+            <button type="button" id="backspace-btn" class="text-btn" title="Delete last character (Backspace)">
               <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z" />
                 <line x1="18" y1="9" x2="12" y2="15" />
                 <line x1="12" y1="9" x2="18" y2="15" />
               </svg>
-              <span>ลบ</span>
+              <span>Delete</span>
             </button>
-            <button type="button" id="copy-btn" class="text-btn" title="คัดลอกข้อความ">
+            <button type="button" id="copy-btn" class="text-btn" title="Copy text">
               <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
                 <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
               </svg>
-              <span id="copy-label">คัดลอก</span>
+              <span id="copy-label">Copy</span>
             </button>
-            <button type="button" id="clear-btn" class="text-btn text-btn-danger" title="ล้างทั้งหมด (Esc)">
+            <button type="button" id="clear-btn" class="text-btn text-btn-danger" title="Clear all (Esc)">
               <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M18 6 6 18" />
                 <path d="m6 6 12 12" />
               </svg>
-              <span>ล้าง</span>
+              <span>Clear</span>
             </button>
           </div>
         </div>
@@ -117,29 +117,29 @@
         <!-- 2. Practice Mode Workspace -->
         <div id="practice-panel" class="mode-view" hidden>
           <div class="practice-top">
-            <div id="tier-bar" class="tier-bar" role="group" aria-label="ระดับการฝึก">
-              <button type="button" class="tier-btn active" data-tier="tier1">ขั้น 1</button>
-              <button type="button" class="tier-btn" data-tier="tier2">ขั้น 2</button>
-              <button type="button" class="tier-btn" data-tier="tier3">ขั้น 3</button>
-              <button type="button" class="tier-btn" data-tier="random">สุ่ม</button>
+            <div id="tier-bar" class="tier-bar" role="group" aria-label="Practice tiers">
+              <button type="button" class="tier-btn active" data-tier="tier1">Tier 1</button>
+              <button type="button" class="tier-btn" data-tier="tier2">Tier 2</button>
+              <button type="button" class="tier-btn" data-tier="tier3">Tier 3</button>
+              <button type="button" class="tier-btn" data-tier="random">Random</button>
             </div>
-            <div id="practice-stats" class="practice-stats" aria-label="สถิติการฝึก">
+            <div id="practice-stats" class="practice-stats" aria-label="Practice stats">
               <span class="stat-item">streak <strong id="stat-streak">0</strong></span>
-              <span class="stat-item">แม่นยำ <strong id="stat-accuracy">100%</strong></span>
+              <span class="stat-item">accuracy <strong id="stat-accuracy">100%</strong></span>
             </div>
           </div>
 
           <div class="practice-prompt-box" aria-live="polite">
-            <div id="practice-target" class="practice-target" aria-label="โจทย์ที่ต้องเคาะ"></div>
+            <div id="practice-target" class="practice-target" aria-label="Target prompt"></div>
             <div class="practice-subrow">
               <span id="practice-live-morse" class="live-morse" aria-label="Current morse sequence"></span>
-              <button type="button" id="hint-btn" class="text-btn hint-btn" aria-label="ส่องไฟใบ้ (H)" title="ส่องไฟใบ้ (H)">
+              <button type="button" id="hint-btn" class="text-btn hint-btn" aria-label="Show path hint (H)" title="Show path hint (H)">
                 <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" />
                   <path d="M9 18h6" />
                   <path d="M10 22h4" />
                 </svg>
-                <span>ใบ้เส้นทาง</span>
+                <span>Hint</span>
               </button>
             </div>
           </div>
@@ -148,7 +148,7 @@
         <!-- 3. Text-to-Morse Playback Workspace -->
         <div id="play-panel" class="mode-view" hidden>
           <div class="stage-meta">
-            <label for="play-input" class="meta-label">ข้อความ (A–Z)</label>
+            <label for="play-input" class="meta-label">Text (A–Z)</label>
             <span id="play-live-morse" class="live-morse" aria-label="Playing morse sequence"></span>
           </div>
 
@@ -163,14 +163,14 @@
               autocapitalize="characters"
               spellcheck="false"
             />
-            <button type="button" id="play-btn" class="primary-btn play-btn" aria-label="เล่นหรือหยุด (Enter)" title="เล่น/หยุด (Enter)">
+            <button type="button" id="play-btn" class="primary-btn play-btn" aria-label="Play or stop (Enter)" title="Play/Stop (Enter)">
               <svg class="icon-play" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
                 <polygon points="6 4 20 12 6 20 6 4" />
               </svg>
               <svg class="icon-stop" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
                 <rect x="5" y="5" width="14" height="14" rx="2" />
               </svg>
-              <span id="play-btn-label">เล่น</span>
+              <span id="play-btn-label">Play</span>
             </button>
           </div>
 
@@ -179,11 +179,11 @@
 
         <!-- Desktop Keyboard Reference (hidden on narrow mobile) -->
         <div class="desktop-shortcuts" aria-hidden="true">
-          <span><kbd>space</kbd> เคาะสั้น / ค้าง</span>
-          <span><kbd>⌫</kbd> ลบ</span>
-          <span><kbd>1</kbd>–<kbd>4</kbd> ความเร็ว</span>
-          <span><kbd>h</kbd> ใบ้</span>
-          <span><kbd>esc</kbd> ล้าง / หยุด</span>
+          <span><kbd>space</kbd> tap / hold</span>
+          <span><kbd>⌫</kbd> delete</span>
+          <span><kbd>1</kbd>–<kbd>4</kbd> speed</span>
+          <span><kbd>h</kbd> hint</span>
+          <span><kbd>esc</kbd> clear / stop</span>
         </div>
       </section>
 

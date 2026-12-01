@@ -11,14 +11,14 @@
   const PRACTICE_TIERS = Object.freeze({
     tier1: Object.freeze({
       id: 'tier1',
-      label: 'ขั้น 1',
+      label: 'Tier 1',
       nextTier: 'tier2',
       passGoal: 6,
       items: ['E', 'T', 'I', 'A', 'N', 'M'],
     }),
     tier2: Object.freeze({
       id: 'tier2',
-      label: 'ขั้น 2',
+      label: 'Tier 2',
       nextTier: 'tier3',
       passGoal: 10,
       items: [
@@ -29,14 +29,14 @@
     }),
     tier3: Object.freeze({
       id: 'tier3',
-      label: 'ขั้น 3',
+      label: 'Tier 3',
       nextTier: null,
       passGoal: 5,
       items: ['SOS', 'HI', 'OK', 'GO', 'YES', 'NO', 'CAT', 'SUN', 'RUN', 'PAD', 'DOT'],
     }),
     random: Object.freeze({
       id: 'random',
-      label: 'สุ่ม',
+      label: 'Random',
       nextTier: null,
       passGoal: null,
       items: Object.keys(CHAR_TO_MORSE),

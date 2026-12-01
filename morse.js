@@ -31,16 +31,26 @@
   });
 
   /**
-   * Timing presets (in milliseconds):
-   * - dotThresholdMs: holds shorter than this are '.', longer/equal are '-'
-   * - charGapMs: pause after release to commit current letter & turn off LEDs
-   * - wordGapMs: total pause after release to insert a space between words
+   * Standard PARIS Morse timing helper: 1 unit (dit) = 1200 / wpm (ms).
+   * - dit = 1u, dah = 3u, intra-char gap = 1u, char gap = 3u, word gap = 7u
+   * - dotThresholdMs = 2u (exact midpoint between 1u dit and 3u dah)
    */
+  function createSpeedPreset(wpm) {
+    const unitMs = Math.round(1200 / wpm);
+    return Object.freeze({
+      wpm,
+      unitMs,
+      dotThresholdMs: unitMs * 2,
+      charGapMs: unitMs * 3,
+      wordGapMs: unitMs * 7,
+    });
+  }
+
   const SPEED_PRESETS = Object.freeze({
-    slow: Object.freeze({ dotThresholdMs: 260, charGapMs: 780, wordGapMs: 1750 }),
-    normal: Object.freeze({ dotThresholdMs: 185, charGapMs: 560, wordGapMs: 1300 }),
-    fast: Object.freeze({ dotThresholdMs: 130, charGapMs: 400, wordGapMs: 950 }),
-    turbo: Object.freeze({ dotThresholdMs: 95, charGapMs: 230, wordGapMs: 580 }),
+    slow: createSpeedPreset(8),
+    normal: createSpeedPreset(12),
+    fast: createSpeedPreset(16),
+    turbo: createSpeedPreset(20),
   });
 
   /**
@@ -80,9 +90,10 @@
   function buildPlaybackTimeline(text, timing) {
     if (!text || typeof text !== 'string') return [];
     const t = timing || SPEED_PRESETS.normal;
-    const dotMs = Math.max(45, Math.round(t.dotThresholdMs * 0.58));
-    const dashMs = Math.max(120, Math.round(t.dotThresholdMs * 1.65));
-    const intraGapMs = Math.max(40, Math.round(t.dotThresholdMs * 0.55));
+    const unitMs = t.unitMs || Math.round(t.dotThresholdMs / 2);
+    const dotMs = unitMs;
+    const dashMs = unitMs * 3;
+    const intraGapMs = unitMs;
 
     const upper = text.toUpperCase().trim().replace(/\s+/g, ' ');
     const items = [];
