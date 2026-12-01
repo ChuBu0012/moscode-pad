@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>morsepad</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Calm, Borderless Top Bar -->
+    <header class="topbar" aria-label="Navigation and settings">
+      <div class="brand" aria-label="morsepad">
+        <span class="brand-name">morsepad</span>
+      </div>
+
+      <nav class="mode-switch" role="tablist" aria-label="โหมดการใช้งาน">
+        <button type="button" class="mode-btn active" data-mode="free" role="tab" aria-selected="true">อิสระ</button>
+        <button type="button" class="mode-btn" data-mode="practice" role="tab" aria-selected="false">ฝึกเคาะ</button>
+        <button type="button" class="mode-btn" data-mode="play" role="tab" aria-selected="false">เล่นข้อความ</button>
+      </nav>
+
+      <div class="utilities">
+        <!-- Stepped Speed Bar Meter ("หลอด" 4 ระดับ) -->
+        <div class="speed-widget" role="group" aria-label="ระดับความเร็วในการเคาะ">
+          <div class="speed-bars">
+            <button type="button" class="speed-btn" data-speed="slow" aria-label="ความเร็ว: ช้า (ปุ่ม 1)" title="ช้า (1)">
+              <span class="bar bar-1"></span>
+            </button>
+            <button type="button" class="speed-btn active" data-speed="normal" aria-label="ความเร็ว: กลาง (ปุ่ม 2)" title="กลาง (2)">
+              <span class="bar bar-2"></span>
+            </button>
+            <button type="button" class="speed-btn" data-speed="fast" aria-label="ความเร็ว: เร็ว (ปุ่ม 3)" title="เร็ว (3)">
+              <span class="bar bar-3"></span>
+            </button>
+            <button type="button" class="speed-btn" data-speed="turbo" aria-label="ความเร็ว: เร็วมาก (ปุ่ม 4)" title="เร็วมาก (4)">
+              <span class="bar bar-4"></span>
+            </button>
+          </div>
+          <span id="speed-label" class="speed-label">กลาง</span>
+        </div>
+
+        <!-- Sound Toggle Icon -->
+        <button type="button" id="sound-toggle" class="icon-btn sound-btn" aria-pressed="true" aria-label="เปิด/ปิดเสียง (M)" title="เปิด/ปิดเสียง (M)">
+          <svg class="icon-sound-on" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+          </svg>
+          <svg class="icon-sound-off" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+            <line x1="22" y1="9" x2="16" y2="15" />
+            <line x1="16" y1="9" x2="22" y2="15" />
+          </svg>
+        </button>
+
+        <!-- Theme Toggle Icon -->
+        <button type="button" id="theme-toggle" class="icon-btn theme-btn" aria-label="สลับธีม Light/Dark" title="สลับธีม Light/Dark">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2" />
+            <path d="M12 20v2" />
+            <path d="m4.93 4.93 1.41 1.41" />
+            <path d="m17.66 17.66 1.41 1.41" />
+            <path d="M2 12h2" />
+            <path d="M20 12h2" />
+            <path d="m6.34 17.66-1.41 1.41" />
+            <path d="m19.07 4.93-1.41 1.41" />
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Studio Grid (Desktop: 2 columns, Mobile: compact 1 column) -->
+    <main class="studio-grid">
+      <!-- Interactive Workspace Panel (Right on Desktop, Top on Mobile) -->
+      <section class="workspace-col" aria-label="Active mode workspace">
+        <!-- 1. Free Tap Workspace -->
+        <div id="free-panel" class="mode-view" aria-live="polite">
+          <div class="stage-meta stage-meta-end">
+            <span id="live-morse" class="live-morse" aria-label="Current morse sequence"></span>
+          </div>
+
+          <div class="decoded-stage">
+            <span id="decoded-text" class="decoded-text" data-empty="กด Spacebar หรือแตะ Pad"></span><span class="caret" aria-hidden="true"></span>
+          </div>
+
+          <div class="stage-actions">
+            <button type="button" id="backspace-btn" class="text-btn" title="ลบตัวอักษรล่าสุด (Backspace)">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z" />
+                <line x1="18" y1="9" x2="12" y2="15" />
+                <line x1="12" y1="9" x2="18" y2="15" />
+              </svg>
+              <span>ลบ</span>
+            </button>
+            <button type="button" id="copy-btn" class="text-btn" title="คัดลอกข้อความ">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg>
+              <span id="copy-label">คัดลอก</span>
+            </button>
+            <button type="button" id="clear-btn" class="text-btn text-btn-danger" title="ล้างทั้งหมด (Esc)">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 6 6 18" />
+                <path d="m6 6 12 12" />
+              </svg>
+              <span>ล้าง</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 2. Practice Mode Workspace -->
+        <div id="practice-panel" class="mode-view" hidden>
+          <div class="practice-top">
+            <div id="tier-bar" class="tier-bar" role="group" aria-label="ระดับการฝึก">
+              <button type="button" class="tier-btn active" data-tier="tier1">ขั้น 1</button>
+              <button type="button" class="tier-btn" data-tier="tier2">ขั้น 2</button>
+              <button type="button" class="tier-btn" data-tier="tier3">ขั้น 3</button>
+              <button type="button" class="tier-btn" data-tier="random">สุ่ม</button>
+            </div>
+            <div id="practice-stats" class="practice-stats" aria-label="สถิติการฝึก">
+              <span class="stat-item">streak <strong id="stat-streak">0</strong></span>
+              <span class="stat-item">แม่นยำ <strong id="stat-accuracy">100%</strong></span>
+            </div>
+          </div>
+
+          <div class="practice-prompt-box" aria-live="polite">
+            <div id="practice-target" class="practice-target" aria-label="โจทย์ที่ต้องเคาะ"></div>
+            <div class="practice-subrow">
+              <span id="practice-live-morse" class="live-morse" aria-label="Current morse sequence"></span>
+              <button type="button" id="hint-btn" class="text-btn hint-btn" aria-label="ส่องไฟใบ้ (H)" title="ส่องไฟใบ้ (H)">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" />
+                  <path d="M9 18h6" />
+                  <path d="M10 22h4" />
+                </svg>
+                <span>ใบ้เส้นทาง</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Text-to-Morse Playback Workspace -->
+        <div id="play-panel" class="mode-view" hidden>
+          <div class="stage-meta">
+            <label for="play-input" class="meta-label">ข้อความ (A–Z)</label>
+            <span id="play-live-morse" class="live-morse" aria-label="Playing morse sequence"></span>
+          </div>
+
+          <div class="play-input-row">
+            <input
+              type="text"
+              id="play-input"
+              class="play-input"
+              maxlength="48"
+              placeholder="SOS"
+              autocomplete="off"
+              autocapitalize="characters"
+              spellcheck="false"
+            />
+            <button type="button" id="play-btn" class="primary-btn play-btn" aria-label="เล่นหรือหยุด (Enter)" title="เล่น/หยุด (Enter)">
+              <svg class="icon-play" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                <polygon points="6 4 20 12 6 20 6 4" />
+              </svg>
+              <svg class="icon-stop" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
+                <rect x="5" y="5" width="14" height="14" rx="2" />
+              </svg>
+              <span id="play-btn-label">เล่น</span>
+            </button>
+          </div>
+
+          <div id="play-progress" class="play-progress" aria-live="polite"></div>
+        </div>
+
+        <!-- Desktop Keyboard Reference (hidden on narrow mobile) -->
+        <div class="desktop-shortcuts" aria-hidden="true">
+          <span><kbd>space</kbd> เคาะสั้น / ค้าง</span>
+          <span><kbd>⌫</kbd> ลบ</span>
+          <span><kbd>1</kbd>–<kbd>4</kbd> ความเร็ว</span>
+          <span><kbd>h</kbd> ใบ้</span>
+          <span><kbd>esc</kbd> ล้าง / หยุด</span>
+        </div>
+      </section>
+
+      <!-- Center / Left PCB Hardware Pad -->
+      <section class="pcb-stage" aria-label="Morse Code Binary Tree Pad">
+        <div class="pcb-card" id="pcb-card">
+          <svg
+            class="pcb-svg"
+            viewBox="0 0 360 490"
+            role="img"
+            aria-label="Morse Code Binary Tree PCB"
+          >
+            <defs>
+              <linearGradient id="pcb-rim" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ded6c4" />
+                <stop offset="50%" stop-color="#a89d86" />
+                <stop offset="100%" stop-color="#d2c8b2" />
+              </linearGradient>
+
+              <filter id="glow-green" x="-80%" y="-80%" width="260%" height="260%">
+                <feGaussianBlur stdDeviation="4.5" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+
+              <filter id="glow-red" x="-80%" y="-80%" width="260%" height="260%">
+                <feGaussianBlur stdDeviation="4.5" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
+
+            <!-- PCB Outer Metallic Rim & Matte Charcoal Body -->
+            <rect x="4" y="4" width="352" height="482" rx="24" fill="url(#pcb-rim)" />
+            <rect x="8" y="8" width="344" height="474" rx="20" fill="#15181d" />
+            <rect x="12" y="12" width="336" height="466" rx="17" fill="none" stroke="#b5a88d" stroke-width="1.2" opacity="0.55" />
+
+            <!-- Lanyard Hole -->
+            <circle cx="316" cy="36" r="10.5" class="pcb-hole" stroke="#b5a88d" stroke-width="2" />
+
+            <!-- Engraved Header -->
+            <text x="38" y="46" class="pcb-title">MORSE</text>
+            <text x="206" y="46" class="pcb-title">CODE</text>
+
+            <!-- Antenna Symbol & Root Stem -->
+            <g class="pcb-antenna">
+              <polygon points="152,26 176,26 164,46" fill="none" stroke="#c2b69b" stroke-width="2" stroke-linejoin="round" />
+              <line x1="164" y1="26" x2="164" y2="86" stroke="#c2b69b" stroke-width="2.5" />
+            </g>
+
+            <!-- PCB Trace Lines -->
+            <g class="pcb-traces" stroke="#b0a489" stroke-width="2.4" stroke-linecap="round">
+              <line x1="38" y1="86" x2="326" y2="86" />
+              <line x1="82" y1="86" x2="82" y2="194" />
+              <line x1="38" y1="144" x2="82" y2="144" />
+              <line x1="244" y1="86" x2="244" y2="194" />
+              <line x1="286" y1="86" x2="286" y2="144" />
+              <line x1="126" y1="86" x2="126" y2="392" />
+              <line x1="38" y1="248" x2="126" y2="248" />
+              <line x1="82" y1="248" x2="82" y2="300" />
+              <line x1="82" y1="342" x2="126" y2="342" />
+              <line x1="202" y1="86" x2="202" y2="392" />
+              <line x1="202" y1="248" x2="290" y2="248" />
+              <line x1="202" y1="342" x2="246" y2="342" />
+            </g>
+
+            <!-- 26 LED Nodes (Circle = Dot / Green, Rect = Dash / Red) -->
+            <g class="pcb-nodes">
+              <g class="node node-dash" data-char="O">
+                <rect x="27" y="80" width="22" height="12" rx="2" />
+                <text x="38" y="69" text-anchor="middle">O</text>
+              </g>
+              <g class="node node-dash" data-char="M">
+                <rect x="71" y="80" width="22" height="12" rx="2" />
+                <text x="82" y="69" text-anchor="middle">M</text>
+              </g>
+              <g class="node node-dash" data-char="T">
+                <rect x="115" y="80" width="22" height="12" rx="2" />
+                <text x="126" y="69" text-anchor="middle">T</text>
+              </g>
+              <g class="node node-dot" data-char="E">
+                <circle cx="202" cy="86" r="10" />
+                <text x="202" y="69" text-anchor="middle">E</text>
+              </g>
+              <g class="node node-dot" data-char="I">
+                <circle cx="244" cy="86" r="10" />
+                <text x="244" y="69" text-anchor="middle">I</text>
+              </g>
+              <g class="node node-dot" data-char="S">
+                <circle cx="286" cy="86" r="10" />
+                <text x="286" y="69" text-anchor="middle">S</text>
+              </g>
+              <g class="node node-dot" data-char="H">
+                <circle cx="326" cy="86" r="10" />
+                <text x="326" y="69" text-anchor="middle">H</text>
+              </g>
+              <g class="node node-dot" data-char="G">
+                <circle cx="82" cy="144" r="10" />
+                <text x="99" y="149">G</text>
+              </g>
+              <g class="node node-dash" data-char="Q">
+                <rect x="27" y="138" width="22" height="12" rx="2" />
+                <text x="38" y="168" text-anchor="middle">Q</text>
+              </g>
+              <g class="node node-dot" data-char="Z">
+                <circle cx="82" cy="194" r="10" />
+                <text x="99" y="199">Z</text>
+              </g>
+              <g class="node node-dash" data-char="U">
+                <rect x="238" y="133" width="12" height="22" rx="2" />
+                <text x="230" y="149" text-anchor="end">U</text>
+              </g>
+              <g class="node node-dot" data-char="F">
+                <circle cx="244" cy="194" r="10" />
+                <text x="261" y="199">F</text>
+              </g>
+              <g class="node node-dash" data-char="V">
+                <rect x="280" y="133" width="12" height="22" rx="2" />
+                <text x="300" y="149">V</text>
+              </g>
+              <g class="node node-dot" data-char="N">
+                <circle cx="126" cy="248" r="10" />
+                <text x="142" y="242">N</text>
+              </g>
+              <g class="node node-dash" data-char="K">
+                <rect x="71" y="242" width="22" height="12" rx="2" />
+                <text x="82" y="232" text-anchor="middle">K</text>
+              </g>
+              <g class="node node-dash" data-char="Y">
+                <rect x="27" y="242" width="22" height="12" rx="2" />
+                <text x="38" y="232" text-anchor="middle">Y</text>
+              </g>
+              <g class="node node-dot" data-char="C">
+                <circle cx="82" cy="300" r="10" />
+                <text x="99" y="305">C</text>
+              </g>
+              <g class="node node-dot" data-char="D">
+                <circle cx="126" cy="342" r="10" />
+                <text x="142" y="336">D</text>
+              </g>
+              <g class="node node-dash" data-char="X">
+                <rect x="71" y="336" width="22" height="12" rx="2" />
+                <text x="62" y="347" text-anchor="end">X</text>
+              </g>
+              <g class="node node-dot" data-char="B">
+                <circle cx="126" cy="392" r="10" />
+                <text x="109" y="397" text-anchor="end">B</text>
+              </g>
+              <g class="node node-dash" data-char="A">
+                <rect x="196" y="237" width="12" height="22" rx="2" />
+                <text x="188" y="253" text-anchor="end">A</text>
+              </g>
+              <g class="node node-dot" data-char="R">
+                <circle cx="246" cy="248" r="10" />
+                <text x="246" y="274" text-anchor="middle">R</text>
+              </g>
+              <g class="node node-dot" data-char="L">
+                <circle cx="290" cy="248" r="10" />
+                <text x="307" y="253">L</text>
+              </g>
+              <g class="node node-dash" data-char="W">
+                <rect x="196" y="331" width="12" height="22" rx="2" />
+                <text x="188" y="347" text-anchor="end">W</text>
+              </g>
+              <g class="node node-dot" data-char="P">
+                <circle cx="246" cy="342" r="10" />
+                <text x="263" y="347">P</text>
+              </g>
+              <g class="node node-dash" data-char="J">
+                <rect x="196" y="381" width="12" height="22" rx="2" />
+                <text x="216" y="397">J</text>
+              </g>
+            </g>
+          </svg>
+
+          <!-- Tactile Bottom Thumb / Click Pad -->
+          <button
+            type="button"
+            id="tap-pad"
+            class="tap-pad"
+            aria-label="Morse tap key (or press Spacebar)"
+          >
+            <span class="tap-pad-ring" aria-hidden="true"></span>
+            <span class="tap-pad-label" id="tap-pad-label">TAP / SPACE</span>
+          </button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="morse.js"></script>
+  <script src="practice.js"></script>
+  <script src="audio.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
